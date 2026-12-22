@@ -11,3 +11,9 @@
 题目来自 8 份试卷的回忆稿，相同题目已合并。多数选择题的回忆稿只记了考点，这些题在页面上标有“选项补编”。参考答案按通用教材编写，仅供复习。
 
 题库在 `questions.js`，页面在 `index.html`。刷题记录只保存在各自设备的浏览器中。
+
+## 打开
+
+<https://lizichengbusiness-lang.github.io/vet-immunology-quiz/>
+
+<img src="qrcode.png" width="220" alt="手机扫码打开刷题小程序">
