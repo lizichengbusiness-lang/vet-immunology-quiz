@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="兽医免疫学历年考题刷题：名词解释、不定项选择、填空、简答与论述，附解析和错题本。">
+<meta name="theme-color" content="#0f4a43">
+<title>兽医免疫学刷题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4a43'/%3E%3Cpath d='M16 27V17L8 7M16 17l8-10' fill='none' stroke='%23f2b544' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--ink:#14231f;--sub:#566a64;--pale:#eef5f2;--line:#d3e1db;--main:#0f5c52;--on:#fff;--ok:#1b7a43;--okbg:#e2f4e8;--bad:#b8372a;--badbg:#fce8e5;--mid:#8a5a00;--midbg:#fdf1d8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a17;--ink:#e8f1ee;--sub:#9db3ac;--pale:#152823;--line:#294039;--main:#6fd0bf;--on:#08201b;--ok:#6fd598;--okbg:#143524;--bad:#ff9a8d;--badbg:#3d1c18;--mid:#f2b544;--midbg:#372a10;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #f2b544;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:#0f4a43;color:#fff;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+h1{margin:0;font-size:24px;line-height:1.3}
+header p{margin:2px 0 12px;color:#bfdbd4;font-size:14px}
+nav{display:flex}
+nav button{flex:1;border:0;background:none;color:#bfdbd4;font-weight:600;min-height:46px;padding:0 2px;border-radius:10px 10px 0 0;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav i{font-style:normal;font-size:12px;background:#f2b544;color:#2c1e00;border-radius:9px;padding:1px 6px;margin-left:3px}
+.bar{display:flex;gap:8px;margin:14px 0 10px}
+.bar select,.bar button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+.bar select{flex:1}
+.prog{font-size:14px;color:var(--sub);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.track div{height:100%;background:var(--ok)}
+.card{background:var(--pale);border-radius:16px;padding:18px}
+.meta{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px}
+.meta b{color:var(--mid)}
+.card h2{font-size:19px;line-height:1.5;margin:8px 0 14px;font-weight:600}
+.card h2.en{font-size:25px;line-height:1.3;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--sub);margin:-6px 0 14px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:52px;padding:9px 12px;margin-top:9px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.opt span{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--pale);font-weight:600;font-size:14px}
+.opt em{margin-left:auto;font-style:normal;font-size:13px;white-space:nowrap}
+.opt[aria-pressed=true]{border-color:var(--main)}.opt[aria-pressed=true] span{background:var(--main);color:var(--on)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad em{color:var(--bad)}
+.gap{display:inline-block;border:0;border-bottom:2px solid var(--main);background:var(--bg);color:var(--main);min-height:34px;padding:2px 10px;margin:2px;border-radius:6px 6px 0 0;font-weight:600;text-align:left}
+.ans{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ans h3{font-size:18px;margin:0 0 4px;color:var(--main)}
+.ans h4{font-size:16px;margin:14px 0 4px;color:var(--main)}.ans h4:first-child{margin-top:0}
+.ans p{margin:0 0 8px}.ans p:last-child{margin-bottom:0}
+.verdict{font-weight:700}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}.verdict.mid{color:var(--mid)}
+.acts{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.acts button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;padding:0 4px}
+.acts .p{background:var(--main);border-color:var(--main);color:var(--on);flex:1.6}
+.acts .no{background:var(--badbg);border-color:var(--badbg);color:var(--bad);flex:1.3}
+.acts .yes{background:var(--okbg);border-color:var(--okbg);color:var(--ok);flex:1.3}
+.acts button:disabled{opacity:.4;cursor:default}
+details{margin:8px 0 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--main);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.grid button{height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:14px;padding:0}
+.grid .s1{background:var(--okbg);color:var(--ok);border-color:var(--okbg)}.grid .s0{background:var(--badbg);color:var(--bad);border-color:var(--badbg)}
+.grid [aria-current]{border:2px solid var(--main)}
+.empty{text-align:center;padding:48px 16px;color:var(--sub);background:var(--pale);border-radius:16px}
+footer{font-size:13px;color:var(--sub);padding:24px 0 32px}footer p{margin:0 0 8px}
+footer button{border:1px solid var(--line);background:none;border-radius:8px;min-height:44px;padding:0 14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>兽医免疫学刷题</h1>
+  <p id="sub"></p>
+  <nav role="tablist" id="nav"></nav>
+</div></header>
+<main class="wrap">
+  <div class="bar">
+    <select id="paper" aria-label="按试卷筛选"></select>
+    <select id="state" aria-label="按掌握情况筛选"><option value="">全部题目</option><option value="new">没做过的</option><option value="no">还不会的</option></select>
+    <button id="mix" aria-pressed="false">打乱</button>
+  </div>
+  <div class="prog"><span id="ptxt"></span><div class="track"><div id="pbar"></div></div></div>
+  <div id="view" aria-live="polite"></div>
+</main>
+<footer class="wrap">
+  <p>题目来自 8 份普通班试卷的回忆稿，相同题目已合并，“考过几次”按试卷份数计算。</p>
+  <p>回忆稿多数选择题只记了考点，标有“选项补编”的题，选项是按考点补写的。参考答案按通用教材编写，与课件不一致时以课件为准。</p>
+  <p>刷题记录只保存在这台设备的浏览器里。</p>
+  <button id="reset">清空刷题记录</button>
+</footer>
+<script src="questions.js"></script>
+<script>
+const $=s=>document.querySelector(s), L="ABCDEFGH";
+const bank=[
+  ...TERMS.map(t=>({t:"term",q:t[0],zh:t[1],a:t[2],s:t[3]})),
+  ...CHOICES.map(x=>({...x,t:"choice"})),
+  ...BLANKS.map(x=>({...x,t:"blank"})),
+  ...ESSAYS.map(x=>({...x,t:"essay"}))
+].map(x=>({...x,s:x.s.split(" "),id:x.t+":"+x.q}));
+const TABS=[["term","名解"],["choice","选择"],["blank","填空"],["essay","大题"],["wrong","错题"]];
+const NAME={term:"名词解释",choice:"不定项选择",blank:"填空"};
+const KEY="vet-immunology-quiz";
+let rec={}; try{rec=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}};
+let tab="term",mix=false,list=[],pos=0,open=false,picked=new Set();
+
+const rich=s=>s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const wrongs=()=>bank.filter(x=>rec[x.id]===0);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+  const p=$("#paper").value,s=$("#state").value;
+  list=(tab==="wrong"?wrongs():bank.filter(x=>x.t===tab)).filter(x=>(!p||x.s.includes(p))&&(tab==="wrong"||!s||(s==="new"?!(x.id in rec):rec[x.id]===0)));
+  mix?shuffle(list):list.sort((a,b)=>tab==="wrong"?0:b.s.length-a.s.length);
+  go(0);
+}
+function go(i){pos=Math.max(0,Math.min(i,list.length-1));open=false;picked=new Set();draw();if(scrollY>150)scrollTo(0,150)}
+function mark(v){rec[list[pos].id]=v;save()}
+function nav(){
+  $("#nav").innerHTML=TABS.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}${k==="wrong"&&wrongs().length?`<i>${wrongs().length}</i>`:""}</button>`).join("");
+  $("#state").hidden=tab==="wrong";
+}
+function draw(){
+  nav();
+  const ok=list.filter(x=>rec[x.id]===1).length;
+  $("#ptxt").textContent=`已掌握 ${ok} / ${list.length}`;
+  $("#pbar").style.width=list.length?ok/list.length*100+"%":0;
+  if(!list.length){$("#view").innerHTML=`<div class="empty">${tab==="wrong"?"这里还没有错题。<br>答错的选择题和标记“还不会”的题会自动收进来。":"没有符合条件的题，换个筛选条件试试。"}</div>`;return}
+  const x=list[pos];
+  const meta=`<div class="meta"><span>${x.t==="essay"?x.k:NAME[x.t]} ${pos+1} / ${list.length}</span>${x.s.length>1?`<b>考过 ${x.s.length} 次</b>`:""}<span>${x.s.map(k=>PAPERS[k]).join("、")}</span>${x.t==="choice"?`<span>${x.real?"原题选项":"选项补编"}</span>`:""}${x.doubt?"<b>原稿题意不清</b>":""}</div>`;
+  let body="",mid="";
+  if(x.t==="term"){
+    body=`<h2 class="en" lang="en">${x.q}</h2>`+(open?`<div class="ans"><h3>${x.zh}</h3><p>${x.a}</p></div>`:`<p class="note">先说出中文译名（1 分）和概念（2 分），再看答案。</p>`);
+  }else if(x.t==="choice"){
+    body=`<h2>${x.q}</h2>`+x.o.map((o,i)=>{
+      const r=x.a.includes(i),c=picked.has(i);
+      const cls=open?(r?"ok":c?"bad":""):"",tip=open?(r?(c?"选对":"漏选"):c?"选错":""):"";
+      return `<button class="opt ${cls}" data-o="${i}" aria-pressed="${c}" ${open?"disabled":""}><span>${L[i]}</span>${o}${tip?`<em>${tip}</em>`:""}</button>`}).join("");
+    if(open){const v=verdict(x);body+=`<div class="ans"><p class="verdict ${v[0]}">${v[1]}　答案：${x.a.map(i=>L[i]).join("")}</p><p>${x.e}</p></div>`}
+  }else if(x.t==="blank"){
+    let n=0;
+    body=`<h2>${x.q.replace(/___/g,()=>{const i=n++;return `<button class="gap" data-g="${i}" aria-label="第 ${i+1} 空">${open||picked.has(i)?x.a[i]:"点开看"}</button>`})}</h2>`+(open&&x.e?`<div class="ans"><p>${x.e}</p></div>`:"");
+  }else{
+    body=`<h2>${x.q}</h2>${x.n?`<p class="note">${x.n}</p>`:""}`+(open?`<div class="ans">${x.a.map(l=>l.startsWith("## ")?`<h4>${l.slice(3)}</h4>`:`<p>${rich(l)}</p>`).join("")}</div>`:`<p class="note">先在心里列出要点，再看答案。</p>`);
+  }
+  if(!open) mid=x.t==="choice"?`<button class="p" data-act="submit" ${picked.size?"":"disabled"}>提交</button>`:`<button class="p" data-act="open">看答案</button>`;
+  const last=pos===list.length-1;
+  const acts=open&&x.t!=="choice"
+    ?`<button data-act="prev" ${pos?"":"disabled"}>上一题</button><button class="no" data-act="no">还不会</button><button class="yes" data-act="yes">会了</button>`
+    :`<button data-act="prev" ${pos?"":"disabled"}>上一题</button>${mid}<button data-act="next" class="${open?"p":""}" ${last?"disabled":""}>${last?"已是最后":"下一题"}</button>`;
+  $("#view").innerHTML=`<div class="card">${meta}${body}</div><div class="acts">${acts}</div>
+  <details ${sheet?"open":""}><summary>题号 ▾ 点开可跳题</summary><div class="grid">${list.map((y,i)=>`<button data-i="${i}" class="${y.id in rec?"s"+rec[y.id]:""}" ${i===pos?'aria-current="true"':""}>${i+1}</button>`).join("")}</div></details>`;
+  $("#view details").ontoggle=e=>sheet=e.target.open;
+}
+let sheet=false;
+function verdict(x){
+  const hit=x.a.filter(i=>picked.has(i)).length,extra=picked.size-hit;
+  return extra?["bad","选错了，0 分"]:hit===x.a.length?["ok","全对，2 分"]:["mid","少选，1 分"];
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.tab){tab=d.tab;build()}
+  else if(d.o!==undefined){const i=+d.o;picked.has(i)?picked.delete(i):picked.add(i);draw()}
+  else if(d.g!==undefined){if(!open){picked.add(+d.g);if(picked.size===list[pos].a.length)open=true;draw()}}
+  else if(d.i!==undefined)go(+d.i);
+  else if(d.act==="prev")go(pos-1);
+  else if(d.act==="next")go(pos+1);
+  else if(d.act==="open"){open=true;draw()}
+  else if(d.act==="submit"){mark(verdict(list[pos])[0]==="ok"?1:0);open=true;draw()}
+  else if(d.act==="yes"||d.act==="no"){mark(d.act==="yes"?1:0);pos<list.length-1?go(pos+1):(open=false,picked=new Set(),draw())}
+  else if(b.id==="mix"){mix=!mix;b.setAttribute("aria-pressed",mix);b.textContent=mix?"还原":"打乱";build()}
+  else if(b.id==="reset"&&confirm("确定清空全部刷题记录和错题？清空后不能恢复。")){rec={};save();build()}
+});
+$("#paper").innerHTML=`<option value="">全部试卷</option>`+Object.entries(PAPERS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#paper").onchange=$("#state").onchange=build;
+$("#sub").textContent=`${bank.length} 道历年考题 · 答案解析 · 错题本`;
+build();
+</script>
+</body>
+</html>
