@@ -15,14 +15,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC"
 button,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #f2b544;outline-offset:2px}
+@media(max-width:380px){nav button{font-size:14px}}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 header{background:#0f4a43;color:#fff;padding-top:calc(16px + env(safe-area-inset-top,0px))}
 h1{margin:0;font-size:24px;line-height:1.3}
 header p{margin:2px 0 12px;color:#bfdbd4;font-size:14px}
 nav{display:flex}
-nav button{flex:1;border:0;background:none;color:#bfdbd4;font-weight:600;min-height:46px;padding:0 2px;border-radius:10px 10px 0 0;white-space:nowrap}
+nav button{position:relative;flex:1;border:0;background:none;color:#bfdbd4;font-weight:600;min-height:46px;padding:0 2px;border-radius:10px 10px 0 0;white-space:nowrap}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-nav i{font-style:normal;font-size:12px;background:#f2b544;color:#2c1e00;border-radius:9px;padding:1px 6px;margin-left:3px}
+nav i{font-style:normal;font-size:12px;background:#f2b544;color:#2c1e00;border-radius:9px;line-height:18px;min-width:18px;padding:0 5px;position:absolute;top:1px;right:0}
 .bar{display:flex;gap:8px;margin:14px 0 10px}
 .bar select,.bar button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
 .bar select{flex:1}
@@ -43,6 +44,7 @@ nav i{font-style:normal;font-size:12px;background:#f2b544;color:#2c1e00;border-r
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok em{color:var(--ok)}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad em{color:var(--bad)}
 .gap{display:inline-block;border:0;border-bottom:2px solid var(--main);background:var(--bg);color:var(--main);min-height:34px;padding:2px 10px;margin:2px;border-radius:6px 6px 0 0;font-weight:600;text-align:left}
+.hint{border:1px solid var(--line);background:var(--bg);color:var(--main);border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
 .ans{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .ans h3{font-size:18px;margin:0 0 4px;color:var(--main)}
 .ans h4{font-size:16px;margin:14px 0 4px;color:var(--main)}.ans h4:first-child{margin-top:0}
@@ -72,6 +74,7 @@ footer button{border:1px solid var(--line);background:none;border-radius:8px;min
 </div></header>
 <main class="wrap">
   <div class="bar">
+    <select id="round" aria-label="背诵轮次"></select>
     <select id="paper" aria-label="按试卷筛选"></select>
     <select id="state" aria-label="按掌握情况筛选"><option value="">全部题目</option><option value="new">没做过的</option><option value="no">还不会的</option></select>
     <button id="mix" aria-pressed="false">打乱</button>
@@ -85,7 +88,7 @@ footer button{border:1px solid var(--line);background:none;border-radius:8px;min
   <p>刷题记录只保存在这台设备的浏览器里。</p>
   <button id="reset">清空刷题记录</button>
 </footer>
-<script src="questions.js"></script>
+<script src="questions.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s), L="ABCDEFGH";
 const bank=[
@@ -94,28 +97,43 @@ const bank=[
   ...BLANKS.map(x=>({...x,t:"blank"})),
   ...ESSAYS.map(x=>({...x,t:"essay"}))
 ].map(x=>({...x,s:x.s.split(" "),id:x.t+":"+x.q}));
-const TABS=[["term","名解"],["choice","选择"],["blank","填空"],["essay","大题"],["wrong","错题"]];
+for(const x of bank){
+  const n=x.s.length;
+  if(x.t==="term")x.r=n>2?1:n>1?2:3;
+  if(x.t==="blank")x.r=n>2?1:n>1?2:3;
+  if(x.t==="essay")x.r=[1,2].find(r=>ESSAY_ROUNDS[r].some(k=>x.q.startsWith(k)))||3;
+}
+const RN={1:"第一轮必背",2:"第二轮常考",3:"第三轮补漏"};
+const inRound=r=>bank.filter(x=>x.r&&(!r||x.r==r));
+const TABS=[["recite","背诵"],["term","名解"],["choice","选择"],["blank","填空"],["essay","大题"],["wrong","错题"]];
 const NAME={term:"名词解释",choice:"不定项选择",blank:"填空"};
 const KEY="vet-immunology-quiz";
 let rec={}; try{rec=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}};
-let tab="term",mix=false,list=[],pos=0,open=false,picked=new Set();
+let tab="recite",hint=false,mix=false,list=[],pos=0,open=false,picked=new Set();
 
 const rich=s=>s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
 const wrongs=()=>bank.filter(x=>rec[x.id]===0);
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function build(){
-  const p=$("#paper").value,s=$("#state").value;
-  list=(tab==="wrong"?wrongs():bank.filter(x=>x.t===tab)).filter(x=>(!p||x.s.includes(p))&&(tab==="wrong"||!s||(s==="new"?!(x.id in rec):rec[x.id]===0)));
-  mix?shuffle(list):list.sort((a,b)=>tab==="wrong"?0:b.s.length-a.s.length);
+  const p=tab==="recite"?"":$("#paper").value,s=$("#state").value;
+  rounds();
+  list=(tab==="wrong"?wrongs():tab==="recite"?inRound($("#round").value):bank.filter(x=>x.t===tab)).filter(x=>(!p||x.s.includes(p))&&(tab==="wrong"||!s||(s==="new"?!(x.id in rec):rec[x.id]===0)));
+  mix?shuffle(list):list.sort((a,b)=>tab==="wrong"?0:tab==="recite"&&a.r!==b.r?a.r-b.r:b.s.length-a.s.length);
   go(0);
 }
-function go(i){pos=Math.max(0,Math.min(i,list.length-1));open=false;picked=new Set();draw();if(scrollY>150)scrollTo(0,150)}
+function go(i){pos=Math.max(0,Math.min(i,list.length-1));open=hint=false;picked=new Set();draw();if(scrollY>150)scrollTo(0,150)}
 function mark(v){rec[list[pos].id]=v;save()}
 function nav(){
   $("#nav").innerHTML=TABS.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}${k==="wrong"&&wrongs().length?`<i>${wrongs().length}</i>`:""}</button>`).join("");
-  $("#state").hidden=tab==="wrong";
+  $("#state").hidden=tab==="wrong";$("#paper").hidden=tab==="recite";$("#round").hidden=tab!=="recite";
 }
+function rounds(){
+  const v=$("#round").value;
+  $("#round").innerHTML=[1,2,3].map(r=>`<option value="${r}">${RN[r]}</option>`).join("")+`<option value="">三轮全部</option>`;
+  $("#round").value=v;
+}
+const outline=x=>x.a.flatMap(l=>l.startsWith("## ")?[`<h4>${l.slice(3)}</h4>`]:[...l.matchAll(/^\*\*(.+?)\*\*/g)].map(m=>`<p>${m[1].replace(/[。：:]$/,"")}</p>`)).join("");
 function draw(){
   nav();
   const ok=list.filter(x=>rec[x.id]===1).length;
@@ -123,7 +141,7 @@ function draw(){
   $("#pbar").style.width=list.length?ok/list.length*100+"%":0;
   if(!list.length){$("#view").innerHTML=`<div class="empty">${tab==="wrong"?"这里还没有错题。<br>答错的选择题和标记“还不会”的题会自动收进来。":"没有符合条件的题，换个筛选条件试试。"}</div>`;return}
   const x=list[pos];
-  const meta=`<div class="meta"><span>${x.t==="essay"?x.k:NAME[x.t]} ${pos+1} / ${list.length}</span>${x.s.length>1?`<b>考过 ${x.s.length} 次</b>`:""}<span>${x.s.map(k=>PAPERS[k]).join("、")}</span>${x.t==="choice"?`<span>${x.real?"原题选项":"选项补编"}</span>`:""}${x.doubt?"<b>原稿题意不清</b>":""}</div>`;
+  const meta=`<div class="meta"><span>${x.t==="essay"?x.k:NAME[x.t]} ${pos+1} / ${list.length}</span>${x.s.length>1?`<b>考过 ${x.s.length} 次</b>`:""}${x.r===1?"<b>必背</b>":""}<span>${x.s.map(k=>PAPERS[k]).join("、")}</span>${x.t==="choice"?`<span>${x.real?"原题选项":"选项补编"}</span>`:""}${x.doubt?"<b>原稿题意不清</b>":""}</div>`;
   let body="",mid="";
   if(x.t==="term"){
     body=`<h2 class="en" lang="en">${x.q}</h2>`+(open?`<div class="ans"><h3>${x.zh}</h3><p>${x.a}</p></div>`:`<p class="note">先说出中文译名（1 分）和概念（2 分），再看答案。</p>`);
@@ -137,7 +155,7 @@ function draw(){
     let n=0;
     body=`<h2>${x.q.replace(/___/g,()=>{const i=n++;return `<button class="gap" data-g="${i}" aria-label="第 ${i+1} 空">${open||picked.has(i)?x.a[i]:"点开看"}</button>`})}</h2>`+(open&&x.e?`<div class="ans"><p>${x.e}</p></div>`:"");
   }else{
-    body=`<h2>${x.q}</h2>${x.n?`<p class="note">${x.n}</p>`:""}`+(open?`<div class="ans">${x.a.map(l=>l.startsWith("## ")?`<h4>${l.slice(3)}</h4>`:`<p>${rich(l)}</p>`).join("")}</div>`:`<p class="note">先在心里列出要点，再看答案。</p>`);
+    body=`<h2>${x.q}</h2>${x.n?`<p class="note">${x.n}</p>`:""}`+(open?`<div class="ans">${x.a.map(l=>l.startsWith("## ")?`<h4>${l.slice(3)}</h4>`:`<p>${rich(l)}</p>`).join("")}</div>`:hint?`<div class="ans">${outline(x)}</div>`:`<p class="note">先在心里列出要点，再看答案。</p>`+(outline(x)?`<button class="hint" data-act="hint">想不起来？先看提纲</button>`:""));
   }
   if(!open) mid=x.t==="choice"?`<button class="p" data-act="submit" ${picked.size?"":"disabled"}>提交</button>`:`<button class="p" data-act="open">看答案</button>`;
   const last=pos===list.length-1;
@@ -162,14 +180,16 @@ document.addEventListener("click",e=>{
   else if(d.i!==undefined)go(+d.i);
   else if(d.act==="prev")go(pos-1);
   else if(d.act==="next")go(pos+1);
+  else if(d.act==="hint"){hint=true;draw()}
   else if(d.act==="open"){open=true;draw()}
   else if(d.act==="submit"){mark(verdict(list[pos])[0]==="ok"?1:0);open=true;draw()}
-  else if(d.act==="yes"||d.act==="no"){mark(d.act==="yes"?1:0);pos<list.length-1?go(pos+1):(open=false,picked=new Set(),draw())}
+  else if(d.act==="yes"||d.act==="no"){mark(d.act==="yes"?1:0);pos<list.length-1?go(pos+1):go(pos)}
   else if(b.id==="mix"){mix=!mix;b.setAttribute("aria-pressed",mix);b.textContent=mix?"还原":"打乱";build()}
   else if(b.id==="reset"&&confirm("确定清空全部刷题记录和错题？清空后不能恢复。")){rec={};save();build()}
 });
 $("#paper").innerHTML=`<option value="">全部试卷</option>`+Object.entries(PAPERS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
-$("#paper").onchange=$("#state").onchange=build;
+$("#paper").onchange=$("#state").onchange=$("#round").onchange=build;
+rounds();$("#round").value=String([1,2,3].find(r=>inRound(r).some(x=>rec[x.id]!==1))||"");
 $("#sub").textContent=`${bank.length} 道历年考题 · 答案解析 · 错题本`;
 build();
 </script>
