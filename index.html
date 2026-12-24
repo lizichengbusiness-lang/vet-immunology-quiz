@@ -64,6 +64,26 @@ details{margin:8px 0 0}summary{cursor:pointer;min-height:44px;display:flex;align
 .empty{text-align:center;padding:48px 16px;color:var(--sub);background:var(--pale);border-radius:16px}
 footer{font-size:13px;color:var(--sub);padding:24px 0 32px}footer p{margin:0 0 8px}
 footer button{border:1px solid var(--line);background:none;border-radius:8px;min-height:44px;padding:0 14px}
+.keys{display:none}
+@media(min-width:900px){
+ .wrap{max-width:1120px;padding:0 28px}
+ h1{font-size:28px}
+ nav{max-width:640px}nav i{right:calc(50% - 34px)}
+ .bar select{flex:0 1 200px}
+ #view{display:grid;grid-template-columns:minmax(0,1fr) 296px;grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
+ #view>.card{padding:28px 32px}
+ .empty{grid-column:1/-1}
+ .card h2{font-size:22px}.card h2.en{font-size:34px}
+ .opt:not(:disabled):hover,.gap:hover,.grid button:hover,.acts button:not(:disabled):hover{border-color:var(--main)}
+ .side{grid-column:2;grid-row:1/span 2;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+ .side details{margin:0}.side summary{pointer-events:none;min-height:32px}
+}
+@media(min-width:900px) and (hover:hover){
+ .keys{display:block;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+ .keys div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+ kbd,[data-k]::after{font:600 12px/1.6 system-ui,sans-serif;border:1px solid var(--line);border-radius:5px;padding:0 6px;background:var(--bg);color:var(--sub)}
+ [data-k]::after{content:attr(data-k);margin-left:8px;border-color:currentColor;background:none;color:inherit;opacity:.75}
+}
 </style>
 </head>
 <body>
@@ -155,17 +175,39 @@ function draw(){
     let n=0;
     body=`<h2>${x.q.replace(/___/g,()=>{const i=n++;return `<button class="gap" data-g="${i}" aria-label="第 ${i+1} 空">${open||picked.has(i)?x.a[i]:"点开看"}</button>`})}</h2>`+(open&&x.e?`<div class="ans"><p>${x.e}</p></div>`:"");
   }else{
-    body=`<h2>${x.q}</h2>${x.n?`<p class="note">${x.n}</p>`:""}`+(open?`<div class="ans">${x.a.map(l=>l.startsWith("## ")?`<h4>${l.slice(3)}</h4>`:`<p>${rich(l)}</p>`).join("")}</div>`:hint?`<div class="ans">${outline(x)}</div>`:`<p class="note">先在心里列出要点，再看答案。</p>`+(outline(x)?`<button class="hint" data-act="hint">想不起来？先看提纲</button>`:""));
+    body=`<h2>${x.q}</h2>${x.n?`<p class="note">${x.n}</p>`:""}`+(open?`<div class="ans">${x.a.map(l=>l.startsWith("## ")?`<h4>${l.slice(3)}</h4>`:`<p>${rich(l)}</p>`).join("")}</div>`:hint?`<div class="ans">${outline(x)}</div>`:`<p class="note">先在心里列出要点，再看答案。</p>`+(outline(x)?`<button class="hint" data-act="hint" data-k="H">想不起来？先看提纲</button>`:""));
   }
-  if(!open) mid=x.t==="choice"?`<button class="p" data-act="submit" ${picked.size?"":"disabled"}>提交</button>`:`<button class="p" data-act="open">看答案</button>`;
+  if(!open) mid=x.t==="choice"?`<button class="p" data-act="submit" data-k="空格" ${picked.size?"":"disabled"}>提交</button>`:`<button class="p" data-act="open" data-k="空格">看答案</button>`;
   const last=pos===list.length-1;
   const acts=open&&x.t!=="choice"
-    ?`<button data-act="prev" ${pos?"":"disabled"}>上一题</button><button class="no" data-act="no">还不会</button><button class="yes" data-act="yes">会了</button>`
-    :`<button data-act="prev" ${pos?"":"disabled"}>上一题</button>${mid}<button data-act="next" class="${open?"p":""}" ${last?"disabled":""}>${last?"已是最后":"下一题"}</button>`;
+    ?`<button data-act="prev" data-k="←" ${pos?"":"disabled"}>上一题</button><button class="no" data-act="no" data-k="1">还不会</button><button class="yes" data-act="yes" data-k="2">会了</button>`
+    :`<button data-act="prev" data-k="←" ${pos?"":"disabled"}>上一题</button>${mid}<button data-act="next" data-k="→" class="${open?"p":""}" ${last?"disabled":""}>${last?"已是最后":"下一题"}</button>`;
   $("#view").innerHTML=`<div class="card">${meta}${body}</div><div class="acts">${acts}</div>
-  <details ${sheet?"open":""}><summary>题号 ▾ 点开可跳题</summary><div class="grid">${list.map((y,i)=>`<button data-i="${i}" class="${y.id in rec?"s"+rec[y.id]:""}" ${i===pos?'aria-current="true"':""}>${i+1}</button>`).join("")}</div></details>`;
-  $("#view details").ontoggle=e=>sheet=e.target.open;
+  <div class="side"><details ${sheet||wide.matches?"open":""}><summary ${wide.matches?'tabindex="-1"':""}>${wide.matches?"题号":"题号 ▾ 点开可跳题"}</summary><div class="grid">${list.map((y,i)=>`<button data-i="${i}" class="${y.id in rec?"s"+rec[y.id]:""}" ${i===pos?'aria-current="true"':""}>${i+1}</button>`).join("")}</div></details>${KEYS}</div>`;
+  $("#view details").ontoggle=e=>{if(!wide.matches)sheet=e.target.open};
 }
+const wide=matchMedia("(min-width:900px)");
+wide.onchange=()=>draw();
+const KEYS=`<div class="keys"><div><span>上一题／下一题</span><span><kbd>←</kbd> <kbd>→</kbd></span></div><div><span>看答案、提交</span><kbd>空格</kbd></div><div><span>还不会／会了</span><span><kbd>1</kbd> <kbd>2</kbd></span></div><div><span>选选项</span><span><kbd>A</kbd>–<kbd>D</kbd></span></div><div><span>逐空点开</span><span><kbd>1</kbd> <kbd>2</kbd> …</span></div><div><span>大题看提纲</span><kbd>H</kbd></div></div>`;
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest("select")||!list.length)return;
+  const x=list[pos],c=e.code,press=s=>{const b=$("#view "+s);if(b&&!b.disabled){e.preventDefault();b.click()}};
+  if(c==="ArrowLeft"||c==="ArrowRight")return press(`[data-act=${c==="ArrowLeft"?"prev":"next"}]`)||rated(x,c,e);
+  if(e.repeat)return;
+  if(c==="Space"||c==="Enter"||c==="NumpadEnter"){
+    if(e.target.closest("button,summary"))return;
+    if(!open)return press("[data-act=submit],#view [data-act=open]");
+    if(x.t==="choice")return press("[data-act=next]");
+    return;
+  }
+  if(c==="KeyH")return press("[data-act=hint]");
+  const n=/^(Digit|Numpad)[1-9]$/.test(c)?+c.slice(-1)-1:-1;
+  if(x.t==="choice"){const i=n>=0?n:"ABCD".indexOf(c.replace(/^Key/,""));if(i>=0&&i<4&&(n>=0||/^Key.$/.test(c)))press(`[data-o="${i}"]`)}
+  else if(open){if(n===0)press("[data-act=no]");if(n===1)press("[data-act=yes]")}
+  else if(x.t==="blank"&&n>=0)press(`[data-g="${n}"]`);
+});
+// 看完答案后没有“下一题”按钮，方向键仍可直接翻过去，不改掌握记录
+function rated(x,c,e){if(c==="ArrowRight"&&open&&x.t!=="choice"&&pos<list.length-1){e.preventDefault();go(pos+1)}}
 let sheet=false;
 function verdict(x){
   const hit=x.a.filter(i=>picked.has(i)).length,extra=picked.size-hit;
@@ -174,6 +216,7 @@ function verdict(x){
 document.addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b||b.disabled)return;
   const d=b.dataset;
+  if(e.detail)b.blur();
   if(d.tab){tab=d.tab;build()}
   else if(d.o!==undefined){const i=+d.o;picked.has(i)?picked.delete(i):picked.add(i);draw()}
   else if(d.g!==undefined){if(!open){picked.add(+d.g);if(picked.size===list[pos].a.length)open=true;draw()}}
@@ -188,7 +231,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="reset"&&confirm("确定清空全部刷题记录和错题？清空后不能恢复。")){rec={};save();build()}
 });
 $("#paper").innerHTML=`<option value="">全部试卷</option>`+Object.entries(PAPERS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
-$("#paper").onchange=$("#state").onchange=$("#round").onchange=build;
+$("#paper").onchange=$("#state").onchange=$("#round").onchange=e=>{e.target.blur();build()};
 rounds();$("#round").value=String([1,2,3].find(r=>inRound(r).some(x=>rec[x.id]!==1))||"");
 $("#sub").textContent=`${bank.length} 道历年考题 · 答案解析 · 错题本`;
 build();
